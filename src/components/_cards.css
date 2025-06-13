@@ -1,0 +1,101 @@
+@layer components {
+  .card {
+    --card-spacing-x: 1rem;
+    --card-spacing-y: 1rem;
+
+    aspect-ratio: 1;
+    border-radius: .3em;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+    width: min(12.5em, 80vmin);
+
+    /* text & layout styles below just for prettifying */
+    color: #ededed;
+    font: clamp(1em, 2vw + 2vh, 2em) sans-serif;
+    padding: 1.2em;
+    place-content: center;
+    place-self: center;
+    text-align: center;
+    text-transform: uppercase;
+    text-wrap: balance;
+
+    .card-body {
+      flex: 1 1 auto;
+      padding: var(--card-spacing-y) var(--card-spacing-x);
+      color: var(--body-color);
+    }
+
+    &.glow {
+      overflow: hidden;
+      position: relative;
+    }
+
+    &.glow::before {
+      background: url(https://images.unsplash.com/photo-1729824346255-52a8f898fe84?w=1400) 80% #212121;
+
+      /**
+       * darken image (multiplying its RGB channels with those of
+       * background-color) for better text contrast.
+       */
+      background-blend-mode: multiply;
+
+      /* needed so pseudo is displayed */
+      content: '';
+
+      /* best if inset is at least half the border-width with minus */
+      inset: -1em;
+
+      /* grid doesn't work for stacking when a stacked item is text node */
+      position: absolute;
+
+      /* place behind card content, so card text is selectable, etc */
+      z-index: -1;
+    }
+
+    &.glow::after {
+      /* tweak animation duration as necessary */
+      animation: a 4s linear infinite;
+
+      /* reserve space for border */
+      border: solid 1.25em transparent;
+      border-image:
+        /* adjust gradient as needed, I just used a random palette */
+        conic-gradient(from var(--glow-angle), #669900, #99cc33, #ccee66,
+          #006699, #3399cc, #990066, #cc3399,
+          #ff6600, #ff9900, #ffcc00, #669900) 1;
+
+      /* needed so pseudo is displayed */
+      content: '';
+
+      /* blur this pseudo */
+      filter: blur(.75em);
+
+      /* best if inset is at least half the border-width with minus */
+      inset: -1em;
+
+      /* grid doesn't work for stacking when a stacked item is text node */
+      position: absolute;
+
+      /* place behind card content, so card text is selectable, etc */
+      z-index: -1;
+    }
+  }
+
+  /* glow angle is a custom property, so it can be animated */
+  @property --glow-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    /* used only on pseudo, nowhere to be inherited, better perf if set false, see
+    * https://www.bram.us/2024/10/03/benchmarking-the-performance-of-css-property/ */
+    inherits: false;
+  }
+
+  /* animate --glow-angle from its initial-value 0deg to 1turn */
+  @keyframes glow-angle {
+    to {
+      --glow-angle: 1turn
+    }
+  }
+}

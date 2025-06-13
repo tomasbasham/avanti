@@ -1,0 +1,106 @@
+@layer layout {
+  .columns {
+    --column-gap: 0.75rem;
+
+    /* margin-inline-end: calc(var(--column-gap, --flex-gap) * -1); */
+    /* margin-inline-start: calc(var(--column-gap) * -1); */
+    margin-top: var(--column-gap);
+  }
+
+  /**
+   * Aligns flex items along the cross axis of the current line of the flex
+   * container.
+   */
+  .align-items-start { align-items: flex-start; }
+  .align-items-end { align-items: flex-end; }
+  .align-items-center { align-items: center; }
+  .align-items-baseline { align-items: baseline; }
+  .align-items-stretch { align-items: stretch; }
+
+  /**
+   * Aligns flex items along the main axis of the current line of the flex
+   * container.
+   */
+  .justify-content-start { justify-content: flex-start; }
+  .justify-content-end { justify-content: flex-end; }
+  .justify-content-center { justify-content: center; }
+  .justify-content-between { justify-content: space-between; }
+  .justify-content-around { justify-content: space-around; }
+  .justify-content-evenly { justify-content: space-evenly; }
+
+  /**
+   * Specifies how flex items are placed in the flex container, by setting the
+   * direction of the flex container's main axis
+   */
+  .direction-column { flex-direction: column; }
+  .direction-row { flex-direction: row; }
+
+  /**
+   * Controls whether the flex container is single-line or multi-line, and the
+   * direction of the cross-axis, which determines the direction new lines are
+   * stacked in.
+   */
+  .wrap { flex-wrap: wrap; }
+  .nowrap { flex-wrap: nowrap; }
+
+  /**
+   * The gap CSS property is a shorthand property for row\-gap and column\-gap
+   * specifying the gutters between grid rows and columns.
+   */
+  .gap { gap: var(--grid-gap); }
+
+  /**
+   * Sets the gap between grid rows and columns.
+   */
+  .column-gap { column-gap: var(--grid-column-gap); }
+  .row-gap { row-gap: var(--grid-row-gap); }
+
+  /**
+   * By default, columns are only activated from tablet onwards. This means
+   * elemets are stacked on top of each other on mobile. To activate columns on
+   * mobile, use the .columns-sm class.
+   */
+  @media (min-width: 567px) {
+    .columns-sm {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .columns,
+    .columns-sm,
+    .columns-md {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .columns,
+    .columns-sm,
+    .columns-md,
+    .columns-lg {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .columns,
+    .columns-sm,
+    .columns-md,
+    .columns-lg,
+    .columns-xl {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 1400px) {
+    .columns,
+    .columns-sm,
+    .columns-md,
+    .columns-lg,
+    .columns-xl,
+    .columns-xxl {
+      display: flex;
+    }
+  }
+}

@@ -1,0 +1,144 @@
+/**
+ * Avanti CSS
+ *
+ * This file is the main entry point for the framework's CSS. It imports all
+ * necessary components, layout styles, and resets.
+ */
+
+@import "reset/_reset.css";
+@import "reset/_typography.css";
+
+/** Layout */
+@import "layout/_columns.css";
+@import "layout/_container.css";
+@import "layout/_grid.css";
+
+/** Components */
+@import "components/_alerts.css";
+@import "components/_buttons.css";
+@import "components/_cards.css";
+@import "components/_datatables.css";
+@import "components/_forms.css";
+@import "components/_lists.css";
+@import "components/_placeholders.css";
+@import "components/_sliders.css";
+@import "components/_switches.css";
+
+/** Utilities */
+@import "utilities/_background.css";
+@import "utilities/_shadows.css";
+@import "utilities/_spacing.css";
+@import "utilities/_text.css";
+
+@layer reset, base, layout, components, utilities;
+
+@layer base {
+  :root {
+    /**
+     * Breakpoints
+     */
+    --breakpoint-xs: 0;
+    --breakpoint-sm: 576px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 992px;
+    --breakpoint-xl: 1200px;
+    --breakpoint-xxl: 1400px;
+
+    /**
+     * Body
+     */
+    --body-bg-color: #fff;
+    --body-color: #212529;
+    --body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --body-font-size: 1rem;
+    --body-font-weight: 400;
+    --body-line-height: 1.5;
+    --body-text-align: left;
+
+    /**
+     * Border
+     */
+    --border-color: #dee2e6;
+    --border-radius: 0.375rem;
+    --border-width: 1px;
+
+    /**
+     * Heading
+     */
+    --heading-color: inherit;
+
+    /**
+     * Colours
+     *
+     * These are the default colours used throughout the framework. They do not
+     * change based on the user's theme preference.
+     */
+    --primary-color: #007bff;
+    --secondary-color: #f5f6f8;
+    --success-color: #28a745;
+    --info-color: #17a2b8;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --white-color: #fff;
+    --black-color: #000;
+    --text-muted-color: #6c757d;
+
+    /**
+     * Colour scheme.
+     */
+    color-scheme: light dark;
+  }
+
+  :root[data-theme="light"] {
+    --body-bg-color: #fff !important;
+    --body-color: #212529 !important;
+    --border-color: #dee2e6 !important;
+    --heading-color: inherit !important;
+    color-scheme: light !important;
+  }
+
+  :root[data-theme="dark"] {
+    --body-bg-color: #212529 !important;
+    --body-color: #dee2e6 !important;
+    --border-color: #495057 !important;
+    --heading-color: inherit !important;
+    color-scheme: dark !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --body-bg-color: #212529;
+      --body-color: #dee2e6;
+      --border-color: #495057;
+      --heading-color: inherit;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--body-font-family);
+    font-size: var(--body-font-size);
+    font-weight: var(--body-font-weight);
+    line-height: var(--body-line-height);
+    color: var(--body-color);
+    text-align: var(--body-text-align);
+    background-color: var(--body-bg-color);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  pre {
+    overflow: auto;
+  }
+
+  code {
+    --code-line-height: 1.75;
+    line-height: var(--code-line-height);
+  }
+}

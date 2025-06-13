@@ -1,0 +1,28 @@
+@layer utilities {
+  :root {
+    --box-shadow: 0 .5rem 1rem rgba(0, 0, 0, 0.15);
+    --box-shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --box-shadow-lg: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --box-shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.075);
+
+    --text-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --text-shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --text-shadow-lg: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  }
+
+  /** Box shadow */
+  .shadow-none { box-shadow: none !important; }
+  .shadow-sm { box-shadow: var(--box-shadow-sm) !important; }
+  .shadow { box-shadow: var(--box-shadow) !important; }
+  .shadow-lg { box-shadow: var(--box-shadow-lg) !important; }
+  .shadow-inset { box-shadow: var(--box-shadow-inset) !important; }
+
+  /** Text shadow */
+  .text-shadow-none { text-shadow: none !important; }
+  .text-shadow-sm { text-shadow: var(--text-shadow-sm) !important; }
+  .text-shadow { text-shadow: var(--text-shadow) !important; }
+  .text-shadow-lg { text-shadow: var(--text-shadow-lg) !important; }
+
+  /** Text shadow with 3D effect */
+  .text-shadow-anaglyph { text-shadow: -0.06em 0 red, 0.06em 0 cyan; }
+}

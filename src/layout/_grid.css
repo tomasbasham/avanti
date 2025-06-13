@@ -1,0 +1,51 @@
+@layer layout {
+  .grid {
+    --grid-gap: 1rem;
+    --grid-column-min: 9rem;
+    --grid-cell-column-span: 1;
+    --grid-cell-row-span: 1;
+
+    column-gap: var(--grid-column-gap, var(--grid-gap));
+    display: grid;
+    gap: var(--grid-gap);
+    grid-template-columns: repeat(auto-fit, minmax(var(--grid-column-min), 1fr));
+    grid-template-rows: auto;
+    row-gap: var(--grid-row-gap, var(--grid-gap));
+  }
+
+  .grid > .cell {
+    grid-column-end: var(--grid-cell-column-end, auto);
+    grid-column-start: var(--grid-cell-column-start, auto);
+    grid-row-end: var(--grid-cell-row-end, auto);
+    grid-row-start: var(--grid-cell-row-start, auto);
+  }
+
+  .fixed-columns {
+    --grid-column-count: 2;
+    grid-template-columns: repeat(var(--grid-column-count), 1fr);
+  }
+
+  @media (min-width: 768px) {
+    .fixed-columns.auto-columns {
+      --grid-column-count: 4;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .fixed-columns.auto-columns {
+      --grid-column-count: 8;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .fixed-columns.auto-columns {
+      --grid-column-count: 12;
+    }
+  }
+
+  @media (min-width: 1400px) {
+    .fixed-columns.auto-columns {
+      --grid-column-count: 16;
+    }
+  }
+}

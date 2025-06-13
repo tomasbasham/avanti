@@ -1,0 +1,19 @@
+{
+  "name": "avanti",
+  "version": "0.1.0",
+  "description": "",
+  "main": "src/framework.css",
+  "style": "src/framework.css",
+  "files": [
+    "LICENSE.md",
+    "**/*.css"
+  ],
+  "repository": "tomasbasham/avanti",
+  "keywords": [],
+  "author": {
+    "name": "Tomas Basham",
+    "email": "tomasbasham@gmail.com",
+    "url": "https://tomasbasham.dev"
+  },
+  "license": "MIT"
+}

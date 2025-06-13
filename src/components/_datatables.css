@@ -1,0 +1,215 @@
+@layer components, animations;
+
+@layer components {
+  .datatable-container {
+    overflow-x: auto;
+    overflow-y: visible;
+    position: relative;
+  }
+
+  .datatable {
+    --datatable-bg-color: var(--body-bg-color);
+    --datatable-border-color: var(--border-color);
+    --datatable-font-size: var(--body-font-size);
+    --datatable-line-height: var(--body-line-height);
+    --datatable-shadow-blur: 10px;
+    --datatable-shadow-color: rgba(0, 0, 0, 0.1);
+    --datatable-shadow-spread: 10px;
+    --datatable-text-color: var(--body-color);
+
+    background-color: var(--datatable-bg-color);
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--datatable-text-color);
+    display: table;
+    font-size: var(--datatable-font-size);
+    line-height: var(--datatable-line-height);
+    margin: 0;
+    min-width: max-content;
+    position: relative;
+    table-layout: auto;
+    width: 100%;
+
+    &.fixed {
+      table-layout: fixed;
+    }
+  }
+
+  .datatable thead {
+    --datatable-header-bg-color: var(--primary-color);
+    --datatable-header-font-weight: 600;
+    --datatable-header-text-color: var(--body-color);
+
+    background-color: var(--datatable-header-bg-color);
+    color: var(--datatable-header-text-color);
+    font-weight: var(--datatable-header-font-weight);
+  }
+
+  .datatable th,
+  .datatable td {
+    --datatable-cell-padding: 0.75rem 1rem;
+
+    background-color: var(--datatable-bg-color);
+    border-bottom: 1px solid var(--datatable-border-color);
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--datatable-border-color);
+    min-width: var(--datatable-cell-min-width);
+    padding: var(--datatable-cell-padding);
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  /* Remove top border from first row of tbody */
+  .datatable tbody tr:first-child td {
+    border-top: none;
+  }
+
+  .datatable tbody tr:hover td {
+    --datatable-hover-bg-color: var(--datatable-header-bg-color, #f5f6f8);
+    background-color: var(--datatable-hover-bg-color);
+  }
+
+  /* Sort indicators */
+  .datatable th.sortable {
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+  }
+
+  .datatable th.sortable::after {
+    color: var(--datatable-header-text-color);
+    content: "↑↓";
+    font-size: 0.875rem;
+    font-weight: normal;
+    position: relative;
+    margin-left: 7px;
+  }
+
+  .datatable th.sortable.sort-asc::after {
+    content: "↑";
+  }
+
+  .datatable th.sortable.sort-desc::after {
+    content: "↓";
+  }
+
+  /* Sticky leading column */
+  .datatable.sticky-leading th:first-child,
+  .datatable.sticky-leading td:first-child {
+    left: 0;
+    position: sticky;
+    z-index: 10;
+  }
+
+  .datatable.sticky-leading thead th:first-child {
+    z-index: 11;
+  }
+
+  /* Sticky trailing column */
+  .datatable.sticky-trailing th:last-child,
+  .datatable.sticky-trailing td:last-child {
+    position: sticky;
+    right: 0;
+    z-index: 10;
+  }
+
+  .datatable.sticky-trailing thead th:last-child {
+    z-index: 11;
+  }
+
+  /* Drop shadow for sticky leading column */
+  .datatable.sticky-leading th:first-child::after,
+  .datatable.sticky-leading td:first-child::after {
+    animation: fade-shadow-leading linear;
+    animation-timeline: scroll(inline);
+    background: linear-gradient(
+      to right,
+      var(--datatable-shadow-color),
+      transparent
+    );
+    bottom: 0;
+    content: "";
+    opacity: 1;
+    pointer-events: none;
+    position: absolute;
+    right: -10px;
+    top: 0;
+    width: 10px;
+    z-index: -1;
+  }
+
+  /* Drop shadow for sticky trailing column */
+  .datatable.sticky-trailing th:last-child::before,
+  .datatable.sticky-trailing td:last-child::before {
+    animation: fade-shadow-trailing linear;
+    animation-timeline: scroll(inline);
+    background: linear-gradient(
+      to left,
+      var(--datatable-shadow-color),
+      transparent
+    );
+    bottom: 0;
+    content: "";
+    left: -10px;
+    opacity: 1;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 10px;
+    z-index: -1;
+  }
+
+  /* Responsive behaviour */
+  @media (max-width: 768px) {
+    .datatable th,
+    .datatable td {
+      --datatable-cell-padding: 0.5rem 0.75rem;
+      min-width: 120px;
+    }
+
+    .datatable-container {
+      margin-left: 1rem;
+      margin-right: 1rem;
+    }
+  }
+
+  /* Custom scrollbar styling */
+  .datatable-container::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .datatable-container::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .datatable-container::-webkit-scrollbar-thumb {
+    background: var(--datatable-border-color);
+    border-radius: 3px;
+  }
+
+  .datatable-container::-webkit-scrollbar-thumb:hover {
+    background: var(--datatable-header-text-color);
+  }
+
+  /* Firefox scrollbar */
+  .datatable-container {
+    scrollbar-width: thin;
+    scrollbar-color: var(--datatable-border-color) transparent;
+  }
+}
+
+@layer animations {
+  @keyframes fade-shadow-leading {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes fade-shadow-trailing {
+    0% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+}
